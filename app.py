@@ -1,17 +1,16 @@
-
-from flask import Flask, render_template, request, redirect, url_for
+import os
 import sqlite3
+from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
-DATABASE = "tasks.db"
-
+DATABASE = os.environ.get("DATABASE_PATH", "tasks.db")
 
 def get_db():
+    os.makedirs(os.path.dirname(DATABASE) or ".", exist_ok=True)
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
     return conn
-
 
 def init_db():
     conn = get_db()
