@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>Student Task Manager</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/add">Add Task</a>
+        <a href="/tasks">View Tasks</a>
+    </div>
+</nav>
+
+<main class="container">
+    <h1>Welcome to Student Task Manager</h1>
+    <p>Organize your studies, manage your tasks and achieve your goals.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Tasks</h3>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Pending Tasks</h3>
+            <h2>{{ pending }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Completed Tasks</h3>
+            <h2>{{ completed }}</h2>
+        </div>
+    </div>
+
+    <a class="btn" href="/add">+ Add New Task</a>
+</main>
+
+</body>
+</html>

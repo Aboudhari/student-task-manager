@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks - Student Task Manager</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<nav>
+    <h2>Student Task Manager</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/add">Add Task</a>
+        <a href="/tasks">View Tasks</a>
+    </div>
+</nav>
+
+<main class="container">
+    <h1>My Tasks</h1>
+    <p>Manage your academic activities.</p>
+
+    {% if tasks %}
+        {% for task in tasks %}
+        <div class="task">
+            <h3>{{ task.title }}</h3>
+            <p>{{ task.description }}</p>
+            <p>Deadline: {{ task.deadline or 'Not specified' }}</p>
+
+            <p>
+                Status:
+                {% if task.completed %}
+                    <span class="completed">Completed</span>
+                {% else %}
+                    <span class="pending">Pending</span>
+                {% endif %}
+            </p>
+
+            {% if not task.completed %}
+            <form method="POST" action="/complete/{{ task.id }}">
+                <button class="btn" type="submit">Mark Completed</button>
+            </form>
+            {% endif %}
+
+            <form method="POST" action="/delete/{{ task.id }}">
+                <button class="delete-btn" type="submit">Delete Task</button>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No tasks available. Start by adding a new task!</p>
+    {% endif %}
+
+    <a href="/add" class="btn">+ Add Another Task</a>
+</main>
+
+</body>
+</html>
