@@ -4,6 +4,10 @@ from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
+from prometheus_flask_exporter import PrometheusMetrics
+
+metrics = PrometheusMetrics(app)
+
 DATABASE = os.environ.get("DATABASE_PATH", "tasks.db")
 
 def get_db():
